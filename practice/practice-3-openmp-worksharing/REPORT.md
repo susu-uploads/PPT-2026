@@ -4,9 +4,9 @@
 
 ## Реализация
 
-task-6 реализует суммирование и зависимое задание 7: расписание задаётся строкой schedule, вывод назначения итераций — параметром trace. Для задания 7 используются k=4 и N=10. task-8 умножает квадратные матрицы одной командой OpenMP. task-9 содержит три секции, затем каждый поток выводит parallel region. Корректные данные предполагают положительное k, N от 0 до 4294967295 и размеры матриц 1..10.
+task-6 вычисляет сумму чисел от 1 до N с помощью директивы for и параметра reduction. task-7 отдельно демонстрирует распределение итераций при выбранном расписании schedule; k=4 и N=10 фиксированы по условию задания. task-8 умножает квадратные матрицы одной командой OpenMP. task-9 содержит три секции, затем каждый поток выводит parallel region. Корректные данные предполагают положительное k, N от 0 до 65535 и размеры матриц 1..10; сумма хранится в int.
 
-`task-6 k N schedule trace` (static, static,1, static,2, dynamic, dynamic,2, guided, guided,2; trace=0/1); `task-8 n A... B...`; `task-9 k`.
+`task-6 k N`; `task-7 schedule` (static, static,1, static,2, dynamic, dynamic,2, guided, guided,2); `task-8 n A... B...`; `task-9 k`.
 
 Полный набор параметров передаётся позиционными аргументами. Без аргументов main запрашивает каждый независимый параметр отдельным приглашением и читает его через stdin; в MPI-программах ввод читает только ранг 0. Числа преобразуются стандартными функциями, дополнительная валидация содержимого ввода не выполняется. Размер матриц n вводится отдельно; затем элементы каждой матрицы вводятся одним блоком построчно после своего приглашения.
 
@@ -22,8 +22,53 @@ task-6 реализует суммирование и зависимое зад�
 #include <omp.h>
 #include <string>
 
+int run(int k, int n) {
+    omp_set_dynamic(0);
+    int sum = 0;
+    // Частные аккумуляторы предотвращают конфликт одновременных прибавлений.
+    #pragma omp parallel num_threads(k) reduction(+ : sum)
+    {
+        const int rank = omp_get_thread_num();
+        #pragma omp for
+        for (int i = 1; i <= n; ++i)
+            sum += i;
+        std::printf("[%d]: Sum = %d\n", rank, sum);
+    }
+    // Результат читается после объединения частичных сумм и завершения команды.
+    std::printf("Sum = %d\n", sum);
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    int k;
+    int n;
+    if (argc == 3) {
+        k = std::stoi(argv[1]);
+        n = std::stoi(argv[2]);
+    } else if (argc == 1) {
+        std::cout << "Введите количество потоков: ";
+        std::cin >> k;
+        std::cout << "Введите N: ";
+        std::cin >> n;
+    } else {
+        std::cerr << "Использование: task-6 [k N]\n";
+        return 2;
+    }
+    return run(k, n);
+}
+```
+
+### task-7.cpp
+
+```cpp
+#include <cstdio>
+#include <iostream>
+#include <omp.h>
+#include <string>
+
 // Задание 7 использует фиксированные k=4, N=10 и выбранное расписание.
-int run(int k, long long n, const std::string &schedule, bool trace) {
+int run(const std::string &schedule) {
+    const int k = 4, n = 10;
     int chunk = 0;
     omp_sched_t kind = omp_sched_static;
     if (schedule == "static")
@@ -50,50 +95,37 @@ int run(int k, long long n, const std::string &schedule, bool trace) {
     omp_set_dynamic(0);
     // Настройка будет использована директивой schedule(runtime).
     omp_set_schedule(kind, chunk);
-    long long sum = 0;
+    int sum = 0;
     // Частные аккумуляторы предотвращают конфликт одновременных прибавлений.
     #pragma omp parallel num_threads(k) reduction(+ : sum)
     {
         const int rank = omp_get_thread_num();
         // Библиотека распределяет итерации между потоками согласно выбранному расписанию.
         #pragma omp for schedule(runtime)
-        for (long long i = 1; i <= n; ++i) {
+        for (int i = 1; i <= n; ++i) {
             // Диагностические строки позволяют восстановить фактическое назначение итераций.
-            if (trace)
-                std::printf("[%d]: calculation of the iteration number %lld\n", rank, i);
+            std::printf("[%d]: calculation of the iteration number %d.\n", rank, i);
             sum += i;
         }
-        std::printf("[%d]: Sum = %lld\n", rank, sum);
+        std::printf("[%d]: Sum = %d\n", rank, sum);
     }
     // Результат читается после объединения частичных сумм и завершения команды.
-    std::printf("Sum = %lld\n", sum);
+    std::printf("Sum = %d\n", sum);
     return 0;
 }
 
 int main(int argc, char **argv) {
-    int k;
-    long long n;
     std::string schedule;
-    bool trace;
-    if (argc == 5) {
-        k = std::stoi(argv[1]);
-        n = std::stoll(argv[2]);
-        schedule = argv[3];
-        trace = std::stoi(argv[4]);
+    if (argc == 2) {
+        schedule = argv[1];
     } else if (argc == 1) {
-        std::cout << "Введите количество потоков: ";
-        std::cin >> k;
-        std::cout << "Введите N: ";
-        std::cin >> n;
         std::cout << "Введите расписание (static, static,1, static,2, dynamic, dynamic,2, guided, guided,2): ";
         std::cin >> schedule;
-        std::cout << "Выводить итерации (0/1): ";
-        std::cin >> trace;
     } else {
-        std::cerr << "Использование: task-6 [k N schedule trace]\n";
+        std::cerr << "Использование: task-7 [schedule]\n";
         return 2;
     }
-    return run(k, n, schedule, trace);
+    return run(schedule);
 }
 ```
 
@@ -242,25 +274,25 @@ cmake --build .cache/build -j 4
 
 ## Эксперименты
 
-Таблица одного фактического запуска каждой настройки при k=4, N=10. Число в ячейке — номер потока. Повторение: `.cache/build/task-6 4 10 static,1 1` и аналогично для остальных столбцов.
+Таблица одного фактического запуска каждой настройки task-7 при k=4, N=10. Число в ячейке — номер потока. Повторение: `.cache/build/task-7 static,1` и аналогично для остальных столбцов.
 
 | Итерация | static | static,1 | static,2 | dynamic | dynamic,2 | guided | guided,2 |
 |---|---|---|---|---|---|---|---|
-| 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2 | 0 | 1 | 0 | 2 | 0 | 3 | 0 |
-| 3 | 0 | 2 | 1 | 3 | 2 | 2 | 3 |
-| 4 | 1 | 3 | 1 | 1 | 2 | 0 | 3 |
-| 5 | 1 | 0 | 2 | 0 | 3 | 0 | 2 |
-| 6 | 1 | 1 | 2 | 0 | 3 | 0 | 2 |
-| 7 | 2 | 2 | 3 | 0 | 0 | 0 | 1 |
-| 8 | 2 | 3 | 3 | 0 | 0 | 0 | 1 |
-| 9 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 10 | 3 | 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 3 | 0 | 3 | 3 |
+| 2 | 0 | 1 | 0 | 0 | 0 | 0 | 3 |
+| 3 | 0 | 2 | 1 | 2 | 3 | 2 | 0 |
+| 4 | 1 | 3 | 1 | 1 | 3 | 1 | 0 |
+| 5 | 1 | 0 | 2 | 3 | 2 | 3 | 2 |
+| 6 | 1 | 1 | 2 | 3 | 2 | 3 | 2 |
+| 7 | 2 | 2 | 3 | 3 | 1 | 3 | 1 |
+| 8 | 2 | 3 | 3 | 3 | 1 | 3 | 1 |
+| 9 | 3 | 0 | 0 | 3 | 0 | 3 | 0 |
+| 10 | 3 | 1 | 0 | 3 | 0 | 3 | 0 |
 
 Для dynamic/guided таблица отражает конкретное выполнение, а не постоянное распределение.
 
 ```bash
-OMP_NUM_THREADS=4 .cache/build/task-6 3 2 static 0
+OMP_NUM_THREADS=4 .cache/build/task-6 3 2
 ```
 
 ```text

@@ -10,6 +10,10 @@ add_executable(task-6 "task-6.cpp")
 target_compile_options(task-6 PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(task-6 PRIVATE OpenMP::OpenMP_CXX)
 
+add_executable(task-7 "task-7.cpp")
+target_compile_options(task-7 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-7 PRIVATE OpenMP::OpenMP_CXX)
+
 add_executable(task-8 "task-8.cpp")
 target_compile_options(task-8 PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(task-8 PRIVATE OpenMP::OpenMP_CXX)
