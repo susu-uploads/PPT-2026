@@ -5,7 +5,7 @@ int run(int rank, int size) {
     if (rank == 0) {
         std::printf("%d processes.\n", size);
     } else {
-        std::printf("I am %d: %s!\n", rank, rank % 2 == 0 ? "FIRST" : "SECOND");
+        std::printf("I am %d: %s!\n", rank, rank % 2 == 0 ? "SECOND" : "FIRST");
     }
     return 0;
 }
