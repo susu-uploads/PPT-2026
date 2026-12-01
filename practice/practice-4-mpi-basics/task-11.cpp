@@ -2,7 +2,6 @@
 #include <mpi.h>
 
 int run(int rank, int size) {
-
     std::printf("I am %d process from %d processes!\n", rank, size);
     return 0;
 }

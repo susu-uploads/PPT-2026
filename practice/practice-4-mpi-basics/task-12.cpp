@@ -2,11 +2,11 @@
 #include <mpi.h>
 
 int run(int rank, int size) {
-
-    if (rank == 0)
+    if (rank == 0) {
         std::printf("%d processes.\n", size);
-    else
+    } else {
         std::printf("I am %d: %s!\n", rank, rank % 2 == 0 ? "FIRST" : "SECOND");
+    }
     return 0;
 }
 
