@@ -6,14 +6,26 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(MPI REQUIRED COMPONENTS CXX)
 
-add_executable(task-17 "task-17.cpp")
-target_compile_options(task-17 PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(task-17 PRIVATE MPI::MPI_CXX)
+add_executable(task-17-1 "task-17-1.cpp")
+target_compile_options(task-17-1 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-17-1 PRIVATE MPI::MPI_CXX)
 
-add_executable(task-18 "task-18.cpp")
-target_compile_options(task-18 PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(task-18 PRIVATE MPI::MPI_CXX)
+add_executable(task-17-2 "task-17-2.cpp")
+target_compile_options(task-17-2 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-17-2 PRIVATE MPI::MPI_CXX)
 
-add_executable(task-19 "task-19.cpp")
-target_compile_options(task-19 PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(task-19 PRIVATE MPI::MPI_CXX)
+add_executable(task-18-1 "task-18-1.cpp")
+target_compile_options(task-18-1 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-18-1 PRIVATE MPI::MPI_CXX)
+
+add_executable(task-18-2 "task-18-2.cpp")
+target_compile_options(task-18-2 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-18-2 PRIVATE MPI::MPI_CXX)
+
+add_executable(task-19-1 "task-19-1.cpp")
+target_compile_options(task-19-1 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-19-1 PRIVATE MPI::MPI_CXX)
+
+add_executable(task-19-2 "task-19-2.cpp")
+target_compile_options(task-19-2 PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(task-19-2 PRIVATE MPI::MPI_CXX)
