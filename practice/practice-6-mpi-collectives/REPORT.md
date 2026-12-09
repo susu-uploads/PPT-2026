@@ -14,11 +14,11 @@
 
 Именно эта формула приведена в задании 8 общей методички «Лабораторные работы.pdf», страница 8, на которое ссылается задание 18. В отдельных файлах практики 3 нумерация сокращена: номер 8 там относится к матрицам. Ссылка в практике 6 относится к исходной нумерации общей методички. Параметр N задаёт число слагаемых; указанное в общей методичке выражение «N знаков после запятой» не является гарантией точности результата. Оба варианта задания 18 используют одну формулу и одинаковое блочное распределение итераций.
 
-Параметр benchmark=1 включает измерение времени, benchmark=0 оставляет только результат. Форматы позиционных аргументов:
+Параметр repetitions задаёт положительное число повторений и передаётся только в аргументах запуска. Без аргументов выполняется один расчёт, число повторений с клавиатуры не запрашивается. Время одного расчёта выводится как Time; число повторений не печатается. Форматы позиционных аргументов:
 
-- `task-17-1 n text benchmark` и `task-17-2 n text benchmark`;
-- `task-18-1 N benchmark` и `task-18-2 N benchmark`;
-- `task-19-1 n benchmark A... B...` и `task-19-2 n benchmark A... B...`.
+- `task-17-1 n text repetitions` и `task-17-2 n text repetitions`;
+- `task-18-1 N repetitions` и `task-18-2 N repetitions`;
+- `task-19-1 n repetitions A... B...` и `task-19-2 n repetitions A... B...`.
 
 Матрицы передаются построчно. Полный набор параметров передаётся позиционными аргументами. Без аргументов main запрашивает каждый независимый параметр отдельным приглашением и читает его через stdin; ввод выполняет только ранг 0. Числа преобразуются стандартными функциями, дополнительная валидация содержимого ввода не выполняется. Приглашения заканчиваются переводом строки, чтобы mpirun показывал их до ожидания ввода. Размер матриц n вводится отдельно; затем элементы каждой матрицы вводятся одним блоком построчно после своего приглашения.
 
@@ -37,17 +37,15 @@
 #include <mpi.h>
 #include <string>
 
-int run(int n, const std::string &text, bool benchmark, int rank, int size) {
+int run(int n, const std::string &text, int repetitions, int rank, int size) {
     char buffer[101] = {};
     if (rank == 0)
         std::copy(text.begin(), text.end(), buffer);
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int repeats = benchmark ? 1000 : 1;
     int counts[26] = {};
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (int repeat = 0; repeat < repeats; ++repeat) {
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
         MPI_Bcast(buffer, n, MPI_CHAR, 0, MPI_COMM_WORLD);
         std::fill(counts, counts + 26, 0);
         for (int letter = rank; letter < 26; letter += size)
@@ -56,13 +54,11 @@ int run(int n, const std::string &text, bool benchmark, int rank, int size) {
                     ++counts[letter];
     }
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     for (int letter = rank; letter < 26; letter += size)
         if (counts[letter])
@@ -81,24 +77,22 @@ int main(int argc, char **argv) {
         MPI_Finalize();
         return 2;
     }
-    int n = 0, benchmark = 0;
+    int n = 0, repetitions = 1;
     std::string text;
     if (rank == 0) {
         if (argc == 4) {
             n = std::stoi(argv[1]);
             text = argv[2];
-            benchmark = std::stoi(argv[3]);
+            repetitions = std::stoi(argv[3]);
         } else {
             std::cout << "Введите длину строки:\n";
             std::cin >> n;
             std::cout << "Введите строку:\n";
             std::cin >> text;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, text, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, text, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -113,7 +107,7 @@ int main(int argc, char **argv) {
 #include <mpi.h>
 #include <string>
 
-int run(int n, const std::string &text, bool benchmark, int rank, int size) {
+int run(int n, const std::string &text, int repetitions, int rank, int size) {
     char buffer[101] = {};
     if (rank == 0)
         std::copy(text.begin(), text.end(), buffer);
@@ -122,12 +116,10 @@ int run(int n, const std::string &text, bool benchmark, int rank, int size) {
             MPI_Send(&n, 1, MPI_INT, p, 0, MPI_COMM_WORLD);
     else
         MPI_Recv(&n, 1, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-    const int repeats = benchmark ? 1000 : 1;
     int counts[26] = {};
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (int repeat = 0; repeat < repeats; ++repeat) {
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
         if (rank == 0)
             for (int p = 1; p < size; ++p)
                 MPI_Send(buffer, n, MPI_CHAR, p, 1, MPI_COMM_WORLD);
@@ -140,13 +132,11 @@ int run(int n, const std::string &text, bool benchmark, int rank, int size) {
                     ++counts[letter];
     }
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     for (int letter = rank; letter < 26; letter += size)
         if (counts[letter])
@@ -165,28 +155,26 @@ int main(int argc, char **argv) {
         MPI_Finalize();
         return 2;
     }
-    int n = 0, benchmark = 0;
+    int n = 0, repetitions = 1;
     std::string text;
     if (rank == 0) {
         if (argc == 4) {
             n = std::stoi(argv[1]);
             text = argv[2];
-            benchmark = std::stoi(argv[3]);
+            repetitions = std::stoi(argv[3]);
         } else {
             std::cout << "Введите длину строки:\n";
             std::cin >> n;
             std::cout << "Введите строку:\n";
             std::cin >> text;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
     }
     if (rank == 0)
         for (int p = 1; p < size; ++p)
-            MPI_Send(&benchmark, 1, MPI_INT, p, 2, MPI_COMM_WORLD);
+            MPI_Send(&repetitions, 1, MPI_INT, p, 2, MPI_COMM_WORLD);
     else
-        MPI_Recv(&benchmark, 1, MPI_INT, 0, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-    const int result = run(n, text, benchmark, rank, size);
+        MPI_Recv(&repetitions, 1, MPI_INT, 0, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    const int result = run(n, text, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -201,30 +189,29 @@ int main(int argc, char **argv) {
 #include <mpi.h>
 #include <string>
 
-int run(long long n, bool benchmark, int rank, int size) {
+int run(long long n, int repetitions, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_LONG_LONG_INT, 0, MPI_COMM_WORLD);
     const long long base = n / size, remainder = n % size;
     const long long begin = rank * base + std::min<long long>(rank, remainder);
     const long long end = begin + base + (rank < remainder);
-    const int repeats = 1;
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
     double local = 0, total = 0;
     const double h = 1.0 / n;
-    for (long long i = begin; i < end; ++i) {
-        const double x = (i + 0.5) * h;
-        local += 4.0 / (1.0 + x * x);
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
+        local = 0;
+        for (long long i = begin; i < end; ++i) {
+            const double x = (i + 0.5) * h;
+            local += 4.0 / (1.0 + x * x);
+        }
+        MPI_Reduce(&local, &total, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
     }
-    MPI_Reduce(&local, &total, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     if (rank == 0)
         std::printf("pi = %.8f\n", total * h);
@@ -243,20 +230,18 @@ int main(int argc, char **argv) {
         return 2;
     }
     long long n = 0;
-    int benchmark = 0;
+    int repetitions = 1;
     if (rank == 0) {
         if (argc == 3) {
             n = std::stoll(argv[1]);
-            benchmark = std::stoi(argv[2]);
+            repetitions = std::stoi(argv[2]);
         } else {
             std::cout << "Введите N:\n";
             std::cin >> n;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -271,45 +256,44 @@ int main(int argc, char **argv) {
 #include <mpi.h>
 #include <string>
 
-int run(long long n, bool benchmark, int rank, int size) {
+int run(long long n, int repetitions, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_LONG_LONG_INT, 0, MPI_COMM_WORLD);
     const long long base = n / size, remainder = n % size;
     const long long begin = rank * base + std::min<long long>(rank, remainder);
     const long long end = begin + base + (rank < remainder);
-    const int repeats = 1;
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
     double local = 0, total = 0;
     const double h = 1.0 / n;
-    for (long long i = begin; i < end; ++i) {
-        const double x = (i + 0.5) * h;
-        local += 4.0 / (1.0 + x * x);
-    }
-    if (rank == 0) {
-        total = local;
-        for (int p = 1; p < size; ++p) {
-            double value;
-            MPI_Recv(&value, 1, MPI_DOUBLE, p, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-            total += value;
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
+        local = 0;
+        for (long long i = begin; i < end; ++i) {
+            const double x = (i + 0.5) * h;
+            local += 4.0 / (1.0 + x * x);
         }
-    } else
-        MPI_Send(&local, 1, MPI_DOUBLE, 0, 1, MPI_COMM_WORLD);
-
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum = elapsed;
         if (rank == 0) {
+            total = local;
             for (int p = 1; p < size; ++p) {
                 double value;
-                MPI_Recv(&value, 1, MPI_DOUBLE, p, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-                maximum = std::max(maximum, value);
+                MPI_Recv(&value, 1, MPI_DOUBLE, p, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+                total += value;
             }
         } else
-            MPI_Send(&elapsed, 1, MPI_DOUBLE, 0, 2, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
+            MPI_Send(&local, 1, MPI_DOUBLE, 0, 1, MPI_COMM_WORLD);
     }
+
+    const double elapsed = MPI_Wtime() - start;
+    double maximum = elapsed;
+    if (rank == 0) {
+        for (int p = 1; p < size; ++p) {
+            double value;
+            MPI_Recv(&value, 1, MPI_DOUBLE, p, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+            maximum = std::max(maximum, value);
+        }
+    } else
+        MPI_Send(&elapsed, 1, MPI_DOUBLE, 0, 2, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     if (rank == 0)
         std::printf("pi = %.8f\n", total * h);
@@ -328,20 +312,18 @@ int main(int argc, char **argv) {
         return 2;
     }
     long long n = 0;
-    int benchmark = 0;
+    int repetitions = 1;
     if (rank == 0) {
         if (argc == 3) {
             n = std::stoll(argv[1]);
-            benchmark = std::stoi(argv[2]);
+            repetitions = std::stoi(argv[2]);
         } else {
             std::cout << "Введите N:\n";
             std::cin >> n;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -357,17 +339,15 @@ int main(int argc, char **argv) {
 #include <string>
 #include <vector>
 
-int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, int rank, int size) {
+int run(int n, std::vector<double> &a, std::vector<double> &b, int repetitions, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
     const int rows = (n + size - 1) / size, count = rows * n;
     a.resize(count * size);
     b.resize(n * n);
     std::vector<double> c(count * size), local_a(count), local_c(count);
-    const int repeats = benchmark ? 1000 : 1;
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (int repeat = 0; repeat < repeats; ++repeat) {
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
         MPI_Scatter(a.data(), count, MPI_DOUBLE, local_a.data(), count, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         MPI_Bcast(b.data(), n * n, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         for (int i = 0; i < rows; ++i)
@@ -380,13 +360,11 @@ int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, i
         MPI_Gather(local_c.data(), count, MPI_DOUBLE, c.data(), count, MPI_DOUBLE, 0, MPI_COMM_WORLD);
     }
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     if (rank == 0)
         for (int i = 0; i < n; ++i)
@@ -400,22 +378,20 @@ int main(int argc, char **argv) {
     int rank, size;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
-    int n = 0, benchmark = 0, status = 0;
+    int n = 0, repetitions = 1, status = 0;
     std::vector<double> a, b;
     if (rank == 0) {
         if (argc > 1) {
             n = std::stoi(argv[1]);
             if (argc != 3 + 2 * n * n) {
-                std::cerr << "Использование: task-19-1 [n benchmark A... B...]\n";
+                std::cerr << "Использование: task-19-1 [n repetitions A... B...]\n";
                 status = 2;
             } else {
-                benchmark = std::stoi(argv[2]);
+                repetitions = std::stoi(argv[2]);
             }
         } else {
             std::cout << "Введите размер n:\n";
             std::cin >> n;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
         if (status == 0) {
             a.resize(n * n);
@@ -440,8 +416,8 @@ int main(int argc, char **argv) {
         MPI_Finalize();
         return status;
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, a, b, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, a, b, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -457,17 +433,15 @@ int main(int argc, char **argv) {
 #include <string>
 #include <vector>
 
-int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, int rank, int size) {
+int run(int n, std::vector<double> &a, std::vector<double> &b, int repetitions, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
     const int rows = (n + size - 1) / size, count = rows * n;
     a.resize(count * size);
     b.resize(n * n);
     std::vector<double> c(count * size), local_a(count), local_c(count);
-    const int repeats = benchmark ? 1000 : 1;
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (int repeat = 0; repeat < repeats; ++repeat) {
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
         if (rank == 0) {
             std::copy_n(a.begin(), count, local_a.begin());
             for (int p = 1; p < size; ++p)
@@ -490,13 +464,11 @@ int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, i
             MPI_Send(local_c.data(), count, MPI_DOUBLE, 0, 3, MPI_COMM_WORLD);
     }
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     if (rank == 0)
         for (int i = 0; i < n; ++i)
@@ -510,22 +482,20 @@ int main(int argc, char **argv) {
     int rank, size;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
-    int n = 0, benchmark = 0, status = 0;
+    int n = 0, repetitions = 1, status = 0;
     std::vector<double> a, b;
     if (rank == 0) {
         if (argc > 1) {
             n = std::stoi(argv[1]);
             if (argc != 3 + 2 * n * n) {
-                std::cerr << "Использование: task-19-2 [n benchmark A... B...]\n";
+                std::cerr << "Использование: task-19-2 [n repetitions A... B...]\n";
                 status = 2;
             } else {
-                benchmark = std::stoi(argv[2]);
+                repetitions = std::stoi(argv[2]);
             }
         } else {
             std::cout << "Введите размер n:\n";
             std::cin >> n;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
         if (status == 0) {
             a.resize(n * n);
@@ -550,8 +520,8 @@ int main(int argc, char **argv) {
         MPI_Finalize();
         return status;
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, a, b, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, a, b, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
@@ -584,21 +554,21 @@ MPI-программы запускаются через `mpirun --bind-to none 
 
 ## Проверка
 
-Практика проверяется компиляцией и прямыми запусками бинарей без тестовых файлов и фреймворка. Проверяются результаты вычислений и состав сообщений; порядок строк между потоками и процессами не фиксируется. Проверяются все варианты запуска через CLI и stdin, нечётное распределение работы и пустые диапазоны. MPI-программы запускаются с 1, 2 и 4 процессами. Проверяются частоты букв, π, матрицы и оба способа обмена. Выполнены 84 прямых запуска: 66 проверок CLI, 6 проверок stdin, 6 проверок режима benchmark и 6 проверок завершения при неполном наборе аргументов. Дополнительно проверены шесть запусков через stdin на точных данных для скриншотов. Новые замеры содержат шесть серий: по одному прогреву и двадцать измерений, всего 126 запусков.
+Практика проверяется компиляцией и прямыми запусками бинарей без тестовых файлов и фреймворка. Проверяются результаты вычислений, состав сообщений, ввод через CLI и stdin, нечётное распределение работы и пустые полезные диапазоны. После замены параметра выполнены 60 прямых запусков: 36 проверок CLI с 1 и 3 повторениями на 1, 2 и 4 процессах, 12 проверок stdin в Release и Debug без ввода числа повторений, 6 проверок с 1000 повторениями и 6 проверок завершения при неполном наборе аргументов. Проверено отсутствие служебной строки Repetitions и запроса числа повторений в stdin.
 
 ## Эксперименты
 
 ### Ввод для скриншотов
 
-Каждая из шести программ запускается без аргументов приложения через `mpirun --bind-to none -np 4 .cache/build/ИМЯ_ПРОГРАММЫ`. Значения вводятся в консоли по приглашениям. Дополнительный параметр benchmark оставлен по принятому решению.
+Каждая из шести программ запускается без аргументов приложения через `mpirun --bind-to none -np 4 .cache/build/ИМЯ_ПРОГРАММЫ`. Значения вводятся в консоли по приглашениям. Число повторений не запрашивается; используется значение 1.
 
 | Программы | Значения в порядке ввода |
 |---|---|
-| task-17-1, task-17-2 | `26`, `abcdefghijklmnopqrstuvwxyz`, `1` |
-| task-18-1, task-18-2 | `1000000000`, `1` |
-| task-19-1, task-19-2 | `2`, `1`, затем A: `1 3 4 8`, B: `5 4 3 0` |
+| task-17-1, task-17-2 | `26`, `abcdefghijklmnopqrstuvwxyz` |
+| task-18-1, task-18-2 | `1000000000` |
+| task-19-1, task-19-2 | `2`, затем A: `1 3 4 8`, B: `5 4 3 0` |
 
-В строке присутствуют все 26 строчных букв английского алфавита по одному разу. Верхний регистр не используется: условие задания 17 разрешает только строчные буквы. Результат задания 18 — `pi = 3.14159265`; результат задания 19 — строки `14.00 4.00` и `44.00 16.00`. При benchmark=1 выводятся Time и Repetitions. Порядок сообщений разных MPI-процессов не фиксируется.
+В строке присутствуют все 26 строчных букв английского алфавита по одному разу. Верхний регистр не используется: условие задания 17 разрешает только строчные буквы. Результат задания 18 — `pi = 3.14159265`; результат задания 19 — строки `14.00 4.00` и `44.00 16.00`. Выводится Time без служебной строки числа повторений. Порядок сообщений разных MPI-процессов не фиксируется.
 
 В DOCX на основе отчёта Чашина оставлены шесть подписанных мест для пользовательских скриншотов. Контрольные вопросы и ответы в DOCX сохранены без изменений.
 
@@ -612,11 +582,11 @@ MPI-программы запускаются через `mpirun --bind-to none 
 
 | Данные | P | Коллективные, с | Точечные, с |
 |---|---:|---:|---:|
-| строка, n=26 | 4 | 0.000003983550 | 0.000004731150 |
-| pi, N=1000000000 | 4 | 0.150412050000 | 0.149086750000 |
-| матрица, n=2 | 4 | 0.000005297250 | 0.000004941000 |
+| строка, n=26 | 4 | 0.000004113150 | 0.000003475900 |
+| pi, N=1000000000 | 4 | 0.150590000000 | 0.151766150000 |
+| матрица, n=2 | 4 | 0.000005075900 | 0.000004865000 |
 
-Дата измерений: 2026-12-09T15:47:06.128631+05:00. Строка — `abcdefghijklmnopqrstuvwxyz`. Матрицы A и B имеют размер 2×2 и совпадают с демонстрационным примером. Измерения выполнены на одном компьютере Apple M4 Max под macOS 27.2.1, Open MPI 5.0.11, сборка Release. Различия времени зависят от накладных расходов, фоновой нагрузки и планировщика; эти результаты не доказывают сетевую масштабируемость.
+Дата измерений: 2026-12-09T16:34:13.965479+05:00. Строка — `abcdefghijklmnopqrstuvwxyz`. Матрицы A и B имеют размер 2×2 и совпадают с демонстрационным примером. Измерения выполнены на одном компьютере Apple M4 Max под macOS 27.2.1, Open MPI 5.0.11, сборка Release. Различия времени зависят от накладных расходов, фоновой нагрузки и планировщика; эти результаты не доказывают сетевую масштабируемость.
 
 ## Контрольные вопросы
 

@@ -42,16 +42,17 @@ for task,data,label in cases:
     for p in [4]:
         for point in [False,True]:
             parameters=data.split()
+            repetitions=1 if task==18 else 1000
             if task==17:
-                arguments=[*parameters,'1']
+                arguments=[*parameters,str(repetitions)]
             else:
-                arguments=[parameters[0],'1',*parameters[1:]]
+                arguments=[parameters[0],str(repetitions),*parameters[1:]]
             command=['mpirun','--bind-to','none','-np',str(p),str(BUILD/f'task-{task}-{2 if point else 1}'),*arguments]
             samples=measure(command)
             row={'task':task,'case':label,'processes':p,
                  'mode':'point-to-point' if point else 'collective',
                  'seconds':samples,'mean':statistics.mean(samples),
-                 'input':parameters,'repetitions':1 if task==18 else 1000}
+                 'input':parameters,'repetitions':repetitions}
             rows.append(row)
             print(label,p,row['mode'],f"{row['mean']:.9f}",flush=True)
             save()

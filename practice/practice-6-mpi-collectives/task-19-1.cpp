@@ -5,17 +5,15 @@
 #include <string>
 #include <vector>
 
-int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, int rank, int size) {
+int run(int n, std::vector<double> &a, std::vector<double> &b, int repetitions, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
     const int rows = (n + size - 1) / size, count = rows * n;
     a.resize(count * size);
     b.resize(n * n);
     std::vector<double> c(count * size), local_a(count), local_c(count);
-    const int repeats = benchmark ? 1000 : 1;
-    if (benchmark)
-        MPI_Barrier(MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (int repeat = 0; repeat < repeats; ++repeat) {
+    for (int repeat = 0; repeat < repetitions; ++repeat) {
         MPI_Scatter(a.data(), count, MPI_DOUBLE, local_a.data(), count, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         MPI_Bcast(b.data(), n * n, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         for (int i = 0; i < rows; ++i)
@@ -28,13 +26,11 @@ int run(int n, std::vector<double> &a, std::vector<double> &b, bool benchmark, i
         MPI_Gather(local_c.data(), count, MPI_DOUBLE, c.data(), count, MPI_DOUBLE, 0, MPI_COMM_WORLD);
     }
 
-    if (benchmark) {
-        const double elapsed = MPI_Wtime() - start;
-        double maximum;
-        MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-        if (rank == 0)
-            std::printf("Time = %.12f\nRepetitions = %d\n", maximum / repeats, repeats);
-    }
+    const double elapsed = MPI_Wtime() - start;
+    double maximum;
+    MPI_Reduce(&elapsed, &maximum, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    if (rank == 0)
+        std::printf("Time = %.12f\n", maximum / repetitions);
 
     if (rank == 0)
         for (int i = 0; i < n; ++i)
@@ -48,22 +44,20 @@ int main(int argc, char **argv) {
     int rank, size;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
-    int n = 0, benchmark = 0, status = 0;
+    int n = 0, repetitions = 1, status = 0;
     std::vector<double> a, b;
     if (rank == 0) {
         if (argc > 1) {
             n = std::stoi(argv[1]);
             if (argc != 3 + 2 * n * n) {
-                std::cerr << "Использование: task-19-1 [n benchmark A... B...]\n";
+                std::cerr << "Использование: task-19-1 [n repetitions A... B...]\n";
                 status = 2;
             } else {
-                benchmark = std::stoi(argv[2]);
+                repetitions = std::stoi(argv[2]);
             }
         } else {
             std::cout << "Введите размер n:\n";
             std::cin >> n;
-            std::cout << "Измерять время (0/1):\n";
-            std::cin >> benchmark;
         }
         if (status == 0) {
             a.resize(n * n);
@@ -88,8 +82,8 @@ int main(int argc, char **argv) {
         MPI_Finalize();
         return status;
     }
-    MPI_Bcast(&benchmark, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    const int result = run(n, a, b, benchmark, rank, size);
+    MPI_Bcast(&repetitions, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    const int result = run(n, a, b, repetitions, rank, size);
     MPI_Finalize();
     return result;
 }
