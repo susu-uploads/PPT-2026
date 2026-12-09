@@ -5,7 +5,10 @@ int run(int rank, int size) {
 
     int value = -1;
     const int next = (rank + 1) % size, previous = (rank - 1 + size) % size;
-    MPI_Sendrecv(&rank, 1, MPI_INT, next, 0, &value, 1, MPI_INT, previous, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    MPI_Request requests[2];
+    MPI_Isend(&rank, 1, MPI_INT, next, 0, MPI_COMM_WORLD, &requests[0]);
+    MPI_Irecv(&value, 1, MPI_INT, previous, 0, MPI_COMM_WORLD, &requests[1]);
+    MPI_Waitall(2, requests, MPI_STATUSES_IGNORE);
     std::printf("[%d]: receive message '%d'\n", rank, value);
     return 0;
 }

@@ -4,10 +4,11 @@
 int run(int rank, int size) {
 
     if (rank == 0) {
-        for (int source = 1; source < size; ++source) {
+        for (int i = 1; i < size; ++i) {
             int value;
-            MPI_Recv(&value, 1, MPI_INT, source, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-            std::printf("receive message '%d' from %d\n", value, source);
+            MPI_Status status;
+            MPI_Recv(&value, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &status);
+            std::printf("receive message '%d' from %d\n", value, status.MPI_SOURCE);
         }
     } else
         MPI_Send(&rank, 1, MPI_INT, 0, 0, MPI_COMM_WORLD);

@@ -1,14 +1,24 @@
 #include <cstdio>
 #include <mpi.h>
+#include <vector>
 
 int run(int rank, int size) {
 
-    for (int offset = 1; offset < size; ++offset) {
-        const int destination = (rank + offset) % size;
-        const int source = (rank - offset + size) % size;
-        int value = -1;
-        MPI_Sendrecv(&rank, 1, MPI_INT, destination, 0, &value, 1, MPI_INT, source, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-        std::printf("[%d]: receive message '%d' from %d\n", rank, value, source);
+    std::vector<int> values(size);
+    std::vector<MPI_Request> requests(2 * (size - 1));
+    int count = 0;
+    for (int destination = 0; destination < size; ++destination) {
+        if (destination != rank)
+            MPI_Isend(&rank, 1, MPI_INT, destination, 0, MPI_COMM_WORLD, &requests[count++]);
+    }
+    for (int source = 0; source < size; ++source) {
+        if (source != rank)
+            MPI_Irecv(&values[source], 1, MPI_INT, source, 0, MPI_COMM_WORLD, &requests[count++]);
+    }
+    MPI_Waitall(count, requests.data(), MPI_STATUSES_IGNORE);
+    for (int source = 0; source < size; ++source) {
+        if (source != rank)
+            std::printf("[%d]: receive message '%d' from %d\n", rank, values[source], source);
     }
     return 0;
 }
