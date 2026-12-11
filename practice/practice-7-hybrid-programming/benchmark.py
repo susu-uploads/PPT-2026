@@ -1,6 +1,7 @@
 """Один прогрев и 30 измерений: measurements.json или mpi-extension.json в .cache/."""
 import argparse
 from datetime import datetime
+import hashlib
 import json
 import math
 import os
@@ -10,7 +11,7 @@ import statistics
 import subprocess
 
 parser = argparse.ArgumentParser(description='Измерение времени вычисления π для вопроса 8.')
-parser.add_argument('--mpi-extension', action='store_true', help='Продолжить MPI-серию до 256 процессов и повторить 64 процесса для контроля.')
+parser.add_argument('--mpi-extension', action='store_true', help='Продолжить MPI-серию до 256 процессов и выполнить контрольные повторы 64, 256, 192 и 64 процессов.')
 args = parser.parse_args()
 
 BASE = Path(__file__).resolve().parent
@@ -48,11 +49,13 @@ def save():
         'measured_at': datetime.now().astimezone().isoformat(),
         'warmups': 1,
         'measured_runs': MEASURED_RUNS,
+        'mpi_distribution': 'round-robin',
+        'source_sha256': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(BASE.glob('question-8-*.cpp'))},
         'rows': rows,
     }, ensure_ascii=False, indent=2) + '\n')
 
 if args.mpi_extension:
-    configurations = [('mpi', p, 1) for p in [64, 96, 128, 192, 256, 64]]
+    configurations = [('mpi', p, 1) for p in [64, 96, 128, 192, 256, 64, 256, 192, 64]]
 else:
     configurations = [('serial', 1, 1)] + [('openmp', 1, k) for k in [1, 2, 4, 8, 16, 32, 64]]
     configurations += [('mpi', p, 1) for p in [1, 2, 4, 8, 16, 32, 64]]

@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <cstdio>
 #include <iostream>
 #include <mpi.h>
@@ -6,14 +5,11 @@
 
 int run(long long n, int rank, int size) {
     MPI_Bcast(&n, 1, MPI_LONG_LONG_INT, 0, MPI_COMM_WORLD);
-    const long long base = n / size, remainder = n % size;
-    const long long begin = rank * base + std::min<long long>(rank, remainder);
-    const long long end = begin + base + (rank < remainder);
     const double h = 1.0 / n;
     double local = 0, total = 0;
     MPI_Barrier(MPI_COMM_WORLD);
     const double start = MPI_Wtime();
-    for (long long i = begin; i < end; ++i) {
+    for (long long i = rank; i < n; i += size) {
         const double x = (i + 0.5) * h;
         local += 4.0 / (1.0 + x * x);
     }
