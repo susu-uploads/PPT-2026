@@ -1,4 +1,5 @@
-"""Один прогрев и пять измерений; результат сохраняется в .cache/measurements.json."""
+"""Один прогрев и 30 измерений: measurements.json или mpi-extension.json в .cache/."""
+import argparse
 from datetime import datetime
 import json
 import math
@@ -8,45 +9,78 @@ import re
 import statistics
 import subprocess
 
-BASE=Path(__file__).resolve().parent
-BUILD=BASE/'.cache/build'
-rows=[]
+parser = argparse.ArgumentParser(description='Измерение времени вычисления π для вопроса 8.')
+parser.add_argument('--mpi-extension', action='store_true', help='Продолжить MPI-серию до 256 процессов и повторить 64 процесса для контроля.')
+args = parser.parse_args()
 
-def measure(command,threads=1):
-    """Проверить результат каждого запуска и вернуть пять внутренних измерений времени."""
-    samples=[]
-    for attempt in range(6):
-        env=dict(os.environ,OMP_NUM_THREADS=str(threads),OMP_DYNAMIC='FALSE',OMP_PROC_BIND='FALSE')
-        result=subprocess.run(command,stdin=subprocess.DEVNULL,text=True,capture_output=True,env=env,timeout=120)
-        if result.returncode: raise RuntimeError(result.stderr)
-        pi=re.search(r'pi = ([0-9.]+)',result.stdout)
-        if pi and abs(float(pi[1])-math.pi)>=1e-8: raise AssertionError(result.stdout)
-        value=float(re.search(r'Time = ([0-9.]+)',result.stdout)[1])
-        if not value>0: raise AssertionError(result.stdout)
-        if attempt: samples.append(value)
+BASE = Path(__file__).resolve().parent
+BUILD = BASE / '.cache/build'
+OUTPUT = BASE / '.cache' / ('mpi-extension.json' if args.mpi_extension else 'measurements.json')
+N = 1000000000
+MEASURED_RUNS = 30
+STARTED_AT = datetime.now().astimezone().isoformat()
+rows = []
+
+def measure(command, threads=1):
+    """Проверить результат каждого запуска и вернуть 30 внутренних измерений времени."""
+    samples = []
+    for attempt in range(MEASURED_RUNS + 1):
+        env = dict(os.environ, OMP_NUM_THREADS=str(threads), OMP_DYNAMIC='FALSE', OMP_PROC_BIND='FALSE')
+        result = subprocess.run(command, stdin=subprocess.DEVNULL, text=True, capture_output=True, env=env, timeout=120)
+        if result.returncode:
+            raise RuntimeError(result.stderr)
+        pi = re.search(r'pi = ([0-9.]+)', result.stdout)
+        if pi is None or abs(float(pi[1]) - math.pi) >= 1e-8:
+            raise AssertionError(result.stdout)
+        value = float(re.search(r'Time = ([0-9.]+)', result.stdout)[1])
+        if not math.isfinite(value) or value <= 0:
+            raise AssertionError(result.stdout)
+        if attempt:
+            samples.append(value)
     return samples
 
 def save():
     """Сохранить исходные измерения, из которых вычисляются таблицы отчёта."""
-    path=BASE/'.cache/measurements.json'
+    path = OUTPUT
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({'measured_at':datetime.now().astimezone().isoformat(),
-        'warmups':1,'measured_runs':5,'rows':rows},ensure_ascii=False,indent=2)+'\n')
+    path.write_text(json.dumps({
+        'started_at': STARTED_AT,
+        'measured_at': datetime.now().astimezone().isoformat(),
+        'warmups': 1,
+        'measured_runs': MEASURED_RUNS,
+        'rows': rows,
+    }, ensure_ascii=False, indent=2) + '\n')
 
-configurations=[('serial',1,1)]+[('openmp',1,k) for k in [1,2,4,8,14]]
-configurations += [('mpi',p,1) for p in [1,2,4,7,14]]
-configurations += [('hybrid',p,k) for p,k in
-    [(1,1),(1,2),(1,4),(1,8),(1,14),(2,1),(2,2),(2,4),(2,7),(4,1),(4,2),(7,2),(14,1)]]
-for n in [1000000,100000000]:
-    for mode,p,k in configurations:
-        if mode=='mpi':
-            command=[str(BUILD/'task-18'),str(n),'0','1']
-        else:
-            command=[str(BUILD/'task-32'),str(n),mode,str(k)]
-        command=['mpirun','--bind-to','none','-np',str(p),*command]
-        samples=measure(command,threads=k)
-        row={'n':n,'mode':mode,'processes':p,'threads':k,
-             'seconds':samples,'median':statistics.median(samples)}
-        rows.append(row)
-        print(n,mode,p,k,f"{row['median']:.9f}",flush=True)
-        save()
+if args.mpi_extension:
+    configurations = [('mpi', p, 1) for p in [64, 96, 128, 192, 256, 64]]
+else:
+    configurations = [('serial', 1, 1)] + [('openmp', 1, k) for k in [1, 2, 4, 8, 16, 32, 64]]
+    configurations += [('mpi', p, 1) for p in [1, 2, 4, 8, 16, 32, 64]]
+    configurations += [('hybrid', p, k) for p, k in [
+        (1, 1), (2, 2), (2, 4), (4, 2), (2, 8), (4, 4), (8, 2), (4, 8), (8, 4), (8, 8),
+    ]]
+
+for mode, p, k in configurations:
+    if mode == 'serial':
+        command = [str(BUILD / 'question-8-1'), str(N)]
+    elif mode == 'openmp':
+        command = [str(BUILD / 'question-8-2'), str(N), str(k)]
+    elif mode == 'mpi':
+        command = [str(BUILD / 'question-8-3'), str(N)]
+    else:
+        command = [str(BUILD / 'question-8-4'), str(N), str(k)]
+    if mode in ('mpi', 'hybrid'):
+        command = ['mpirun', '--bind-to', 'none', '--oversubscribe', '-np', str(p), *command]
+    samples = measure(command, threads=k)
+    row = {
+        'n': N,
+        'mode': mode,
+        'processes': p,
+        'threads': k,
+        'command': command,
+        'seconds': samples,
+        'mean': statistics.mean(samples),
+    }
+    rows.append(row)
+    print(N, mode, p, k, f"{row['mean']:.9f}", flush=True)
+    save()
