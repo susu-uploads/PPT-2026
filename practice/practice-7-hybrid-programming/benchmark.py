@@ -1,4 +1,4 @@
-"""Один прогрев и 30 измерений: measurements.json или mpi-extension.json в .cache/."""
+"""Один прогрев и 30 измерений: основная или расширенная серия в .cache/."""
 import argparse
 from datetime import datetime
 import hashlib
@@ -11,12 +11,14 @@ import statistics
 import subprocess
 
 parser = argparse.ArgumentParser(description='Измерение времени вычисления π для вопроса 8.')
-parser.add_argument('--mpi-extension', action='store_true', help='Продолжить MPI-серию до 256 процессов и выполнить контрольные повторы 64, 256, 192 и 64 процессов.')
+series = parser.add_mutually_exclusive_group()
+series.add_argument('--mpi-extension', action='store_true', help='Продолжить MPI-серию до 256 процессов и выполнить контрольные повторы 64, 256, 192 и 64 процессов.')
+series.add_argument('--scaling-extension', action='store_true', help='Сравнить OpenMP, MPI и гибрид на 64, 128 и 256 исполнителях с контрольными повторами.')
 args = parser.parse_args()
 
 BASE = Path(__file__).resolve().parent
 BUILD = BASE / '.cache/build'
-OUTPUT = BASE / '.cache' / ('mpi-extension.json' if args.mpi_extension else 'measurements.json')
+OUTPUT = BASE / '.cache' / ('scaling-extension.json' if args.scaling_extension else 'mpi-extension.json' if args.mpi_extension else 'measurements.json')
 N = 1000000000
 MEASURED_RUNS = 30
 STARTED_AT = datetime.now().astimezone().isoformat()
@@ -54,7 +56,14 @@ def save():
         'rows': rows,
     }, ensure_ascii=False, indent=2) + '\n')
 
-if args.mpi_extension:
+if args.scaling_extension:
+    configurations = [('serial', 1, 1), ('openmp', 1, 64), ('mpi', 64, 1), ('hybrid', 8, 8)]
+    configurations += [('openmp', 1, 128), ('mpi', 128, 1)]
+    configurations += [('hybrid', p, k) for p, k in [(4, 32), (8, 16), (16, 8), (32, 4)]]
+    configurations += [('openmp', 1, 256), ('mpi', 256, 1)]
+    configurations += [('hybrid', p, k) for p, k in [(4, 64), (8, 32), (16, 16), (32, 8), (64, 4)]]
+    configurations += [('openmp', 1, 64), ('mpi', 64, 1), ('hybrid', 8, 8), ('serial', 1, 1)]
+elif args.mpi_extension:
     configurations = [('mpi', p, 1) for p in [64, 96, 128, 192, 256, 64, 256, 192, 64]]
 else:
     configurations = [('serial', 1, 1)] + [('openmp', 1, k) for k in [1, 2, 4, 8, 16, 32, 64]]
