@@ -15,6 +15,7 @@
 		A581362930138D0000658EE1 /* task-8.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "task-8.swift"; sourceTree = "<group>"; };
 		A581362A30138D0000658EE1 /* task-8.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = "task-8.metal"; sourceTree = "<group>"; };
 		A581362D30138D0000658EE1 /* TASK.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = TASK.md; sourceTree = "<group>"; };
+		A581362E30138D0000658EE1 /* REPORT.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = REPORT.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -33,6 +34,7 @@
 				A581362930138D0000658EE1 /* task-8.swift */,
 				A581362A30138D0000658EE1 /* task-8.metal */,
 				A581362D30138D0000658EE1 /* TASK.md */,
+				A581362E30138D0000658EE1 /* REPORT.md */,
 				A581362830138D0000658EE1 /* Products */,
 			);
 			sourceTree = "<group>";
