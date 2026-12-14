@@ -1,0 +1,174 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A581362B30138D0000658EE1 /* task-8.swift in Sources */ = {isa = PBXBuildFile; fileRef = A581362930138D0000658EE1 /* task-8.swift */; };
+		A581362C30138D0000658EE1 /* task-8.metal in Sources */ = {isa = PBXBuildFile; fileRef = A581362A30138D0000658EE1 /* task-8.metal */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A581362730138D0000658EE1 /* task-8 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-8"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A581362930138D0000658EE1 /* task-8.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "task-8.swift"; sourceTree = "<group>"; };
+		A581362A30138D0000658EE1 /* task-8.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = "task-8.metal"; sourceTree = "<group>"; };
+		A581362D30138D0000658EE1 /* TASK.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = TASK.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A581362530138D0000658EE1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A581361F30138D0000658EE1 = {
+			isa = PBXGroup;
+			children = (
+				A581362930138D0000658EE1 /* task-8.swift */,
+				A581362A30138D0000658EE1 /* task-8.metal */,
+				A581362D30138D0000658EE1 /* TASK.md */,
+				A581362830138D0000658EE1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A581362830138D0000658EE1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A581362730138D0000658EE1 /* task-8 */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A9E5462EAB7E9898A5F78FEB /* task-8 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A581363330138D0000658EE1 /* Build configuration list for PBXNativeTarget "task-8" */;
+			buildPhases = (
+				A581362430138D0000658EE1 /* Sources */,
+				A581362530138D0000658EE1 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-8";
+			productName = "task-8";
+			productReference = A581362730138D0000658EE1 /* task-8 */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A581362030138D0000658EE1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					A9E5462EAB7E9898A5F78FEB = {CreatedOnToolsVersion = 27.2; };
+				};
+			};
+			buildConfigurationList = A581362330138D0000658EE1 /* Build configuration list for PBXProject "PPTPractice8" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A581361F30138D0000658EE1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A581362830138D0000658EE1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A9E5462EAB7E9898A5F78FEB /* task-8 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A581362430138D0000658EE1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A581362B30138D0000658EE1 /* task-8.swift in Sources */,
+				A581362C30138D0000658EE1 /* task-8.metal in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A581362F30138D0000658EE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A581363030138D0000658EE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A581363130138D0000658EE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A581363230138D0000658EE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A581362330138D0000658EE1 /* Build configuration list for PBXProject "PPTPractice8" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A581362F30138D0000658EE1 /* Debug */,
+				A581363030138D0000658EE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A581363330138D0000658EE1 /* Build configuration list for PBXNativeTarget "task-8" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A581363130138D0000658EE1 /* Debug */,
+				A581363230138D0000658EE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A581362030138D0000658EE1 /* Project object */;
+}

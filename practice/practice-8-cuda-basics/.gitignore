@@ -1,3 +1,7 @@
 # Local temporary files
 /.cache/
 /.report/
+
+# Xcode user settings
+/PPTPractice8.xcodeproj/xcuserdata/
+/PPTPractice8.xcodeproj/project.xcworkspace/xcuserdata/
