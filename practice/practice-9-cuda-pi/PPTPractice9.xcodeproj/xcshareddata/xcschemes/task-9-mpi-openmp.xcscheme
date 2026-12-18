@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2720" version="1.3">
+   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+      <BuildActionEntries>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="F945A3C6EB5315CBB6E10095" BuildableName="task-9-mpi-openmp" BlueprintName="task-9-mpi-openmp" ReferencedContainer="container:PPTPractice9.xcodeproj" />
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+      <Testables />
+      <MacroExpansion>
+         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="F945A3C6EB5315CBB6E10095" BuildableName="task-9-mpi-openmp" BlueprintName="task-9-mpi-openmp" ReferencedContainer="container:PPTPractice9.xcodeproj" />
+      </MacroExpansion>
+      <AdditionalOptions />
+   </TestAction>
+   <LaunchAction buildConfiguration="Release" enableGPUValidationMode="1" selectedDebuggerIdentifier="" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.PosixSpawn" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" debugServiceExtension="internal" allowLocationSimulation="YES">
+      <PathRunnable runnableDebuggingMode="0" FilePath="/opt/homebrew/bin/mpirun" />
+      <MacroExpansion>
+         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="F945A3C6EB5315CBB6E10095" BuildableName="task-9-mpi-openmp" BlueprintName="task-9-mpi-openmp" ReferencedContainer="container:PPTPractice9.xcodeproj" />
+      </MacroExpansion>
+      <CommandLineArguments>
+         <CommandLineArgument argument="--bind-to" isEnabled="YES" />
+         <CommandLineArgument argument="none" isEnabled="YES" />
+         <CommandLineArgument argument="-np" isEnabled="YES" />
+         <CommandLineArgument argument="4" isEnabled="YES" />
+         <CommandLineArgument argument="$(BUILT_PRODUCTS_DIR)/$(EXECUTABLE_NAME)" isEnabled="YES" />
+         <CommandLineArgument argument="1000000000" isEnabled="YES" />
+         <CommandLineArgument argument="2" isEnabled="YES" />
+      </CommandLineArguments>
+      <AdditionalOptions />
+   </LaunchAction>
+   <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" savedToolIdentifier="" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
+      <BuildableProductRunnable runnableDebuggingMode="0">
+         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="F945A3C6EB5315CBB6E10095" BuildableName="task-9-mpi-openmp" BlueprintName="task-9-mpi-openmp" ReferencedContainer="container:PPTPractice9.xcodeproj" />
+      </BuildableProductRunnable>
+   </ProfileAction>
+   <AnalyzeAction buildConfiguration="Debug" />
+   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES" />
+</Scheme>

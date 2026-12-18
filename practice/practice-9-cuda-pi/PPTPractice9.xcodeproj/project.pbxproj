@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		612A28368B2A4DEEAF0A00C1 /* task-9.metal in Sources */ = {isa = PBXBuildFile; fileRef = 1803CF09128A4E8697A4D840 /* task-9.metal */; };
+		3F30F877210E46D198CE260E /* task-9.swift in Sources */ = {isa = PBXBuildFile; fileRef = A951747B8DB644AD825D8BDE /* task-9.swift */; };
+		4F8ABF94F70F276D86F064ED /* task-9-default.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 18CFD3102F648BBCE156CB15 /* task-9-default.cpp */; };
+		9BE5BB30C21A3E8FACC3F6C0 /* task-9-default.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81ADC87E7CEC3545D42018A8 /* task-9-default.swift */; };
+		204240A80888FA605795D21D /* task-9-openmp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE57484F119B869C5E21B404 /* task-9-openmp.cpp */; };
+		A6C232B314A3E70558B3501B /* task-9-mpi.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 157977909F028416E1CC540A /* task-9-mpi.cpp */; };
+		7366E47EEDB3AB25F43760E0 /* task-9-mpi-openmp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CA264D03F5906D8DE080CA48 /* task-9-mpi-openmp.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CD33B9E862C64CE3A24021E2 /* TASK.md */ = {path = TASK.md; isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; sourceTree = "<group>"; };
+		8A478CD4D2AD492D84466515 /* benchmark.py */ = {path = benchmark.py; isa = PBXFileReference; lastKnownFileType = text.script.python; sourceTree = "<group>"; };
+		A951747B8DB644AD825D8BDE /* task-9.swift */ = {path = "task-9.swift"; isa = PBXFileReference; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		1803CF09128A4E8697A4D840 /* task-9.metal */ = {path = "task-9.metal"; isa = PBXFileReference; lastKnownFileType = sourcecode.metal; sourceTree = "<group>"; };
+		F3F7440FF0BA469F8A1B6B46 /* task-9-metal */ = {path = "task-9-metal"; isa = PBXFileReference; includeInIndex = 0; explicitFileType = "compiled.mach-o.executable"; sourceTree = BUILT_PRODUCTS_DIR; };
+		18CFD3102F648BBCE156CB15 /* task-9-default.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "task-9-default.cpp"; sourceTree = "<group>"; };
+		E1931B17682ECF7A4401CAF4 /* task-9-default-cpp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-9-default-cpp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		81ADC87E7CEC3545D42018A8 /* task-9-default.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "task-9-default.swift"; sourceTree = "<group>"; };
+		517CFCE7AB81AC8808749792 /* task-9-default-swift */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-9-default-swift"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE57484F119B869C5E21B404 /* task-9-openmp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "task-9-openmp.cpp"; sourceTree = "<group>"; };
+		ED620F41DF1D777FC7AC6A59 /* task-9-openmp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-9-openmp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		157977909F028416E1CC540A /* task-9-mpi.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "task-9-mpi.cpp"; sourceTree = "<group>"; };
+		A0AF97FF4B404BAD761BFB54 /* task-9-mpi */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-9-mpi"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA264D03F5906D8DE080CA48 /* task-9-mpi-openmp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "task-9-mpi-openmp.cpp"; sourceTree = "<group>"; };
+		80E7A1606594F122A18E5167 /* task-9-mpi-openmp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "task-9-mpi-openmp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8C067A011BA8FE592DF252E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2E7638FF28734F5F9320C557 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97B7AC5FE96EC92C82BD5A1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90A8A8629393408AAC6A96A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A463D28E81564D096AECF028 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1373E7E5F4B60EF29E3D2AEC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C36142DC75ED43CA91A7EBA3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AE888D3C76B74E6EB1A2998D = {
+			isa = PBXGroup;
+			sourceTree = "<group>";
+			children = (
+				18CFD3102F648BBCE156CB15 /* task-9-default.cpp */,
+				81ADC87E7CEC3545D42018A8 /* task-9-default.swift */,
+				CE57484F119B869C5E21B404 /* task-9-openmp.cpp */,
+				157977909F028416E1CC540A /* task-9-mpi.cpp */,
+				CA264D03F5906D8DE080CA48 /* task-9-mpi-openmp.cpp */,
+				A951747B8DB644AD825D8BDE /* task-9.swift */,
+				1803CF09128A4E8697A4D840 /* task-9.metal */,
+				8A478CD4D2AD492D84466515 /* benchmark.py */,
+				B8C067A011BA8FE592DF252E /* README.md */,
+				CD33B9E862C64CE3A24021E2 /* TASK.md */,
+				97E37CA2EA424FF788894883 /* Products */,
+			);
+		};
+		97E37CA2EA424FF788894883 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				E1931B17682ECF7A4401CAF4 /* task-9-default-cpp */,
+				517CFCE7AB81AC8808749792 /* task-9-default-swift */,
+				ED620F41DF1D777FC7AC6A59 /* task-9-openmp */,
+				A0AF97FF4B404BAD761BFB54 /* task-9-mpi */,
+				80E7A1606594F122A18E5167 /* task-9-mpi-openmp */,
+				F3F7440FF0BA469F8A1B6B46 /* task-9-metal */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C22C1C9EDF841F8B49B1E42 /* task-9-metal */ = {
+			buildConfigurationList = A1655510536D4DB087635C94 /* Build configuration list for PBXNativeTarget "task-9-metal" */;
+			productReference = F3F7440FF0BA469F8A1B6B46 /* task-9-metal */;
+			productType = "com.apple.product-type.tool";
+			productName = "task-9-metal";
+			isa = PBXNativeTarget;
+			buildPhases = (
+				04D2000E8B4C420394BAE7F8 /* Sources */,
+				2E7638FF28734F5F9320C557 /* Frameworks */,
+			);
+			dependencies = ();
+			name = "task-9-metal";
+			buildRules = ();
+		};
+		F1157A53E959C507492DA3DE /* task-9-default-cpp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 342D54E23D7CAA0F2CF99961 /* Build configuration list for PBXNativeTarget "task-9-default-cpp" */;
+			buildPhases = (
+				C2428008CBF3DDA1EB813B50 /* Sources */,
+				97B7AC5FE96EC92C82BD5A1D /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-9-default-cpp";
+			productName = "task-9-default-cpp";
+			productReference = E1931B17682ECF7A4401CAF4 /* task-9-default-cpp */;
+			productType = "com.apple.product-type.tool";
+		};
+		E4FAF0C964698B6B5163D081 /* task-9-default-swift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6AD22FB63A836D43CF307821 /* Build configuration list for PBXNativeTarget "task-9-default-swift" */;
+			buildPhases = (
+				13D60764377C72D5305A92AE /* Sources */,
+				90A8A8629393408AAC6A96A5 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-9-default-swift";
+			productName = "task-9-default-swift";
+			productReference = 517CFCE7AB81AC8808749792 /* task-9-default-swift */;
+			productType = "com.apple.product-type.tool";
+		};
+		A9E81560BAE15FF38EFAF1BD /* task-9-openmp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A177605AB13100C620858A6E /* Build configuration list for PBXNativeTarget "task-9-openmp" */;
+			buildPhases = (
+				0BBC587654B1F235BA1ADCE9 /* Sources */,
+				A463D28E81564D096AECF028 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-9-openmp";
+			productName = "task-9-openmp";
+			productReference = ED620F41DF1D777FC7AC6A59 /* task-9-openmp */;
+			productType = "com.apple.product-type.tool";
+		};
+		01D5BB31CB7930ACD0F284C8 /* task-9-mpi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BFE1CD0FBA02BAEB7C44A5E7 /* Build configuration list for PBXNativeTarget "task-9-mpi" */;
+			buildPhases = (
+				D62E01353126B8CF033047BD /* Sources */,
+				1373E7E5F4B60EF29E3D2AEC /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-9-mpi";
+			productName = "task-9-mpi";
+			productReference = A0AF97FF4B404BAD761BFB54 /* task-9-mpi */;
+			productType = "com.apple.product-type.tool";
+		};
+		F945A3C6EB5315CBB6E10095 /* task-9-mpi-openmp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 132207E3482A7C37C3D28A71 /* Build configuration list for PBXNativeTarget "task-9-mpi-openmp" */;
+			buildPhases = (
+				F1F3E85B88952249230BF57E /* Sources */,
+				C36142DC75ED43CA91A7EBA3 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "task-9-mpi-openmp";
+			productName = "task-9-mpi-openmp";
+			productReference = 80E7A1606594F122A18E5167 /* task-9-mpi-openmp */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9C31A0E0A2F948238749A008 /* Project object */ = {
+			buildConfigurationList = 1B250610B7204184A6B185CC /* Build configuration list for PBXProject "PPTPractice9" */;
+			targets = (
+				F1157A53E959C507492DA3DE /* task-9-default-cpp */,
+				E4FAF0C964698B6B5163D081 /* task-9-default-swift */,
+				A9E81560BAE15FF38EFAF1BD /* task-9-openmp */,
+				01D5BB31CB7930ACD0F284C8 /* task-9-mpi */,
+				F945A3C6EB5315CBB6E10095 /* task-9-mpi-openmp */,
+				4C22C1C9EDF841F8B49B1E42 /* task-9-metal */,
+			);
+			minimizedProjectReferenceProxies = 1;
+			developmentRegion = en;
+			knownRegions = (
+				en,
+				Base,
+			);
+			isa = PBXProject;
+			productRefGroup = 97E37CA2EA424FF788894883 /* Products */;
+			projectDirPath = "";
+			attributes = {
+				LastSwiftUpdateCheck = 2720;
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					4C22C1C9EDF841F8B49B1E42 /* task-9-metal */ = {CreatedOnToolsVersion = 27.2; };
+					F1157A53E959C507492DA3DE /* task-9-default-cpp */ = {CreatedOnToolsVersion = 27.2; };
+					E4FAF0C964698B6B5163D081 /* task-9-default-swift */ = {CreatedOnToolsVersion = 27.2; };
+					A9E81560BAE15FF38EFAF1BD /* task-9-openmp */ = {CreatedOnToolsVersion = 27.2; };
+					01D5BB31CB7930ACD0F284C8 /* task-9-mpi */ = {CreatedOnToolsVersion = 27.2; };
+					F945A3C6EB5315CBB6E10095 /* task-9-mpi-openmp */ = {CreatedOnToolsVersion = 27.2; };
+				};
+			};
+			hasScannedForEncodings = 0;
+			projectRoot = "";
+			preferredProjectObjectVersion = 77;
+			mainGroup = AE888D3C76B74E6EB1A2998D;
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04D2000E8B4C420394BAE7F8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F30F877210E46D198CE260E /* task-9.swift in Sources */,
+				612A28368B2A4DEEAF0A00C1 /* task-9.metal in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2428008CBF3DDA1EB813B50 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F8ABF94F70F276D86F064ED /* task-9-default.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		13D60764377C72D5305A92AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BE5BB30C21A3E8FACC3F6C0 /* task-9-default.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0BBC587654B1F235BA1ADCE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				204240A80888FA605795D21D /* task-9-openmp.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D62E01353126B8CF033047BD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6C232B314A3E70558B3501B /* task-9-mpi.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1F3E85B88952249230BF57E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7366E47EEDB3AB25F43760E0 /* task-9-mpi-openmp.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0812FE021F9C438DB058DECB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Release;
+		};
+		E340BF95F6D341FAB36E0C3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HOMEBREW_PREFIX = /opt/homebrew;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B2C465A70F44439CBE43C6CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Debug;
+		};
+		B1793D31ACDE4DE6933CCCE5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HOMEBREW_PREFIX = /opt/homebrew;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		F693AA62A686F1F330658F5C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Debug;
+		};
+		DDEB5856ACF337E66E7B431E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Release;
+		};
+		113740D62600E1FC37476ADC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Debug;
+		};
+		8CBAD5CAC443EB2434C09B79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Release;
+		};
+		86D2F4F7F6AB2C50A4B917F7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/libomp/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/libomp/lib",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-Xpreprocessor",
+					"-fopenmp",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lomp",
+				);
+			};
+			name = Debug;
+		};
+		DE18590D68E1B2595ACEF389 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/libomp/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/libomp/lib",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-Xpreprocessor",
+					"-fopenmp",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lomp",
+				);
+			};
+			name = Release;
+		};
+		17E82BBC81B8B27650B90234 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lmpi",
+				);
+			};
+			name = Debug;
+		};
+		0E58669CB652CD6974979046 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lmpi",
+				);
+			};
+			name = Release;
+		};
+		53B968E159FDB5459EFF955A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/include",
+					"$(HOMEBREW_PREFIX)/opt/libomp/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/lib",
+					"$(HOMEBREW_PREFIX)/opt/libomp/lib",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-Xpreprocessor",
+					"-fopenmp",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lmpi",
+					"-lomp",
+				);
+			};
+			name = Debug;
+		};
+		EA846648526BB495F5414B09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/include",
+					"$(HOMEBREW_PREFIX)/opt/libomp/include",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(HOMEBREW_PREFIX)/opt/open-mpi/lib",
+					"$(HOMEBREW_PREFIX)/opt/libomp/lib",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-Xpreprocessor",
+					"-fopenmp",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lmpi",
+					"-lomp",
+				);
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1655510536D4DB087635C94 /* Build configuration list for PBXNativeTarget "task-9-metal" */ = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+			buildConfigurations = (
+				B2C465A70F44439CBE43C6CA /* Debug */,
+				0812FE021F9C438DB058DECB /* Release */,
+			);
+		};
+		1B250610B7204184A6B185CC /* Build configuration list for PBXProject "PPTPractice9" */ = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+			buildConfigurations = (
+				E340BF95F6D341FAB36E0C3C /* Debug */,
+				B1793D31ACDE4DE6933CCCE5 /* Release */,
+			);
+		};
+		342D54E23D7CAA0F2CF99961 /* Build configuration list for PBXNativeTarget "task-9-default-cpp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F693AA62A686F1F330658F5C /* Debug */,
+				DDEB5856ACF337E66E7B431E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6AD22FB63A836D43CF307821 /* Build configuration list for PBXNativeTarget "task-9-default-swift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				113740D62600E1FC37476ADC /* Debug */,
+				8CBAD5CAC443EB2434C09B79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A177605AB13100C620858A6E /* Build configuration list for PBXNativeTarget "task-9-openmp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86D2F4F7F6AB2C50A4B917F7 /* Debug */,
+				DE18590D68E1B2595ACEF389 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BFE1CD0FBA02BAEB7C44A5E7 /* Build configuration list for PBXNativeTarget "task-9-mpi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17E82BBC81B8B27650B90234 /* Debug */,
+				0E58669CB652CD6974979046 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		132207E3482A7C37C3D28A71 /* Build configuration list for PBXNativeTarget "task-9-mpi-openmp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53B968E159FDB5459EFF955A /* Debug */,
+				EA846648526BB495F5414B09 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9C31A0E0A2F948238749A008 /* Project object */;
+}
